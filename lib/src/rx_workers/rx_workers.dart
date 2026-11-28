@@ -174,9 +174,7 @@ Worker debounce<T>(
   void Function()? onDone,
   bool? cancelOnError,
 }) {
-  final debouncer = Debouncer(
-    delay: time ?? const Duration(milliseconds: 800),
-  );
+  final debouncer = Debouncer(delay: time ?? const Duration(milliseconds: 800));
   final sub = listener.listen(
     (event) {
       debouncer(() => callback(event));
@@ -189,6 +187,42 @@ Worker debounce<T>(
     debouncer.cancel();
     return sub.cancel();
   }, '[debounce]');
+}
+
+/// A group of [Worker]s that can be disposed together.
+///
+/// Handy when a controller starts several workers: keep them in one place and
+/// release all of them from `onClose()`.
+///
+/// ```
+/// late final Workers _workers;
+///
+/// @override
+/// void onInit() {
+///   _workers = Workers([
+///     ever(count, (value) => print('$value')),
+///     debounce(query, (value) => search(value), time: const Duration(seconds: 1)),
+///   ]);
+/// }
+///
+/// @override
+/// void onClose() {
+///   _workers.dispose();
+///   super.onClose();
+/// }
+/// ```
+class Workers {
+  Workers(this.workers);
+
+  /// The workers owned by this group.
+  final List<Worker> workers;
+
+  /// Disposes every worker that is still alive. Calling it twice is a no-op.
+  void dispose() {
+    for (final worker in workers) {
+      if (!worker.disposed) worker.dispose();
+    }
+  }
 }
 
 /// The handle of a worker created by [ever], [once], [interval], [debounce]

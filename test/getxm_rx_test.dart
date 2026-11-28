@@ -210,11 +210,7 @@ void main() {
     test('once respects its condition', () {
       final count = 0.obs;
       final seen = <int>[];
-      final worker = once(
-        count,
-        seen.add,
-        condition: () => count.value > 1,
-      );
+      final worker = once(count, seen.add, condition: () => count.value > 1);
 
       count.value = 1;
       count.value = 2;
@@ -284,6 +280,21 @@ void main() {
       RxLogger.logger = null;
 
       expect(messages, hasLength(2));
+    });
+
+    test('Workers disposes the group once', () {
+      var changes = 0;
+      final first = ever(0.obs, (_) => changes++);
+      final second = ever(1.obs, (_) => changes++);
+
+      Workers([first, second]).dispose();
+
+      expect(first.disposed, isTrue);
+      expect(second.disposed, isTrue);
+
+      // A second dispose must not touch the workers again.
+      Workers([first, second]).dispose();
+      expect(changes, 0);
     });
   });
 

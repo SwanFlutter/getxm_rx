@@ -1,4 +1,13 @@
-## 0.2.0
+## 1.0.0
+
+- `Workers` is back: a small group of `Worker`s that can be released with a
+  single `dispose()` call. It existed in the `get_rx` layer of `get_x_master`
+  and was missing from the extracted core, which blocked `get_x_master` from
+  delegating its reactive layer to this package.
+- `Worker.disposed` is now the public flag the group checks, so a worker is
+  never disposed twice.
+
+
 
 First publish of `getxm_rx` (the publishable name for the codebase developed
 locally as `get_rx`). The `get_core` part of `get_x_master` is merged into the
@@ -28,7 +37,12 @@ no `get_core` package.
 - `RxBool`/`RxnBool` `toggle()` goes through the `value` setter, keeping the
   change-detection bookkeeping consistent.
 
-## 0.1.0
+**Publishing**
+
+- `repository`/`issue_tracker` fields and CI (format, analyze, test) added.
+- Runnable Flutter demo under `example/`.
+
+
 
 First release of the standalone reactive layer, built from the `get_rx` part
 of `get_x_master`.

@@ -103,8 +103,8 @@ mixin RxObjectMixin<T> on NotifyManager<T> {
   ///
   /// The subscriptions are cancelled by [close].
   void bindStream(Stream<T> stream) {
-    final subscriptions =
-        _subscriptions ??= <GetStream, List<StreamSubscription>>{};
+    final subscriptions = _subscriptions ??=
+        <GetStream, List<StreamSubscription>>{};
     final listSubscriptions = subscriptions[subject] ??= <StreamSubscription>[];
     listSubscriptions.add(stream.listen((va) => value = va));
   }
@@ -143,8 +143,8 @@ mixin NotifyManager<T> {
 
   /// This is an internal method: it subscribes to changes on [rxGetx].
   void addListener(GetStream<T> rxGetx) {
-    final subscriptions =
-        _subscriptions ??= <GetStream, List<StreamSubscription>>{};
+    final subscriptions = _subscriptions ??=
+        <GetStream, List<StreamSubscription>>{};
     if (subscriptions.containsKey(rxGetx)) return;
     final subs = rxGetx.listen((data) {
       if (!_isClosed) subject.add(data);
@@ -157,13 +157,12 @@ mixin NotifyManager<T> {
     Function? onError,
     void Function()? onDone,
     bool? cancelOnError,
-  }) =>
-      subject.listen(
-        onData,
-        onError: onError,
-        onDone: onDone,
-        cancelOnError: cancelOnError ?? false,
-      );
+  }) => subject.listen(
+    onData,
+    onError: onError,
+    onDone: onDone,
+    cancelOnError: cancelOnError ?? false,
+  );
 
   /// Closes the subscriptions of this Rx and releases the resources.
   /// Calling it more than once is a no-op.

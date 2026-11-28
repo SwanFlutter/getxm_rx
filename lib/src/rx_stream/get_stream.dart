@@ -110,16 +110,17 @@ class GetStream<T> {
     if (_isClosed) {
       throw StateError('Cannot listen to a closed GetStream.');
     }
-    final subs = LightSubscription<T>(
-      this,
-      onPause: onPause,
-      onResume: onResume,
-      onCancel: onCancel,
-    )
-      ..onData(onData)
-      ..onError(onError)
-      ..onDone(onDone)
-      ..cancelOnError = cancelOnError;
+    final subs =
+        LightSubscription<T>(
+            this,
+            onPause: onPause,
+            onResume: onResume,
+            onCancel: onCancel,
+          )
+          ..onData(onData)
+          ..onError(onError)
+          ..onDone(onDone)
+          ..cancelOnError = cancelOnError;
     addSubscription(subs);
     onListen?.call();
     return subs;
@@ -208,12 +209,7 @@ class GetStreamTransformation<T> extends Stream<T> {
 
 /// A single subscription to a [GetStream].
 class LightSubscription<T> implements StreamSubscription<T> {
-  LightSubscription(
-    this._stream, {
-    this.onPause,
-    this.onResume,
-    this.onCancel,
-  });
+  LightSubscription(this._stream, {this.onPause, this.onResume, this.onCancel});
 
   final GetStream<T> _stream;
 

@@ -68,16 +68,18 @@ void main() {
       expect(map['a'], 1);
     });
 
-    test('close on an unlistened Rx allocates no stream; late listen throws',
-        () {
-      final count = 0.obs;
-      count.close();
+    test(
+      'close on an unlistened Rx allocates no stream; late listen throws',
+      () {
+        final count = 0.obs;
+        count.close();
 
-      expect(count.isClosed, isTrue);
-      expect(() => count.listen((_) {}), throwsStateError);
-      count.value = 1; // ignored after close
-      expect(count.value, 0);
-    });
+        expect(count.isClosed, isTrue);
+        expect(() => count.listen((_) {}), throwsStateError);
+        count.value = 1; // ignored after close
+        expect(count.value, 0);
+      },
+    );
 
     test('bool toggles notify through the value setter', () {
       final flag = true.obs;

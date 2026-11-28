@@ -1,5 +1,17 @@
 # getxm_rx
 
+[![pub package](https://img.shields.io/pub/v/getxm_rx.svg)](https://pub.dev/packages/getxm_rx)
+[![Pub Points](https://img.shields.io/pub/points/getxm_rx)](https://pub.dev/packages/getxm_rx/score)
+[![Popularity](https://img.shields.io/pub/popularity/getxm_rx)](https://pub.dev/packages/getxm_rx/score)
+[![Pub Likes](https://img.shields.io/pub/likes/getxm_rx)](https://pub.dev/packages/getxm_rx/score)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows-blue.svg)](https://github.com/SwanFlutter/getxm_rx)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Dart](https://img.shields.io/badge/Dart-3.4%2B-0175C2.svg?logo=dart)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B.svg?logo=flutter)](https://flutter.dev)
+[![Dart CI](https://img.shields.io/github/actions/workflow/status/SwanFlutter/getxm_rx/dart.yml?branch=main&label=Dart%20CI)](https://github.com/SwanFlutter/getxm_rx/actions/workflows/dart.yml)
+[![GitHub issues](https://img.shields.io/github/issues/SwanFlutter/getxm_rx)](https://github.com/SwanFlutter/getxm_rx/issues)
+[![GitHub forks](https://img.shields.io/github/forks/SwanFlutter/getxm_rx)](https://github.com/SwanFlutter/getxm_rx/network/members)
+
 State-management core for Dart and Flutter. This is the `get_core` + `get_rx`
 pair of GetX (`get_x_master`), merged into one standalone, dependency-light
 package.
@@ -25,11 +37,25 @@ package.
 
 ```yaml
 dependencies:
-  getxm_rx: ^0.2.0
+  getxm_rx: ^1.0.0
 ```
 
 ```dart
 import 'package:getxm_rx/getxm_rx.dart';
+```
+
+## Example
+
+The [`example/`](https://github.com/SwanFlutter/getxm_rx/tree/main/example)
+app shows the package driving a real Flutter UI: a tiny `RxScope` widget that
+rebuilds on `Rx` notifications, an `RxInt` counter watched by `ever`/`once`
+workers, an `RxList` todo list, a `debounce`-powered search and a reactive
+theme switch.
+
+```bash
+cd example
+flutter pub get
+flutter run
 ```
 
 ## Get core
@@ -111,6 +137,26 @@ final worker = debounce(
 worker.dispose();
 ```
 
+Several workers of one controller can be released together:
+
+```dart
+late final Workers _workers;
+
+@override
+void onInit() {
+  _workers = Workers([
+    ever(count, (value) => print('$value')),
+    debounce(search, (text) => lookup(text)),
+  ]);
+}
+
+@override
+void onClose() {
+  _workers.dispose();
+  super.onClose();
+}
+```
+
 Workers are silent by default. To see their diagnostics:
 
 ```dart
@@ -165,6 +211,8 @@ asynchronous gap.
   `SmartManagement`, typedefs).
 - `lib/src/rx_stream`, `lib/src/rx_types`, `lib/src/rx_typedefs`,
   `lib/src/rx_workers` — the reactive layer.
+- `example/` — runnable Flutter demo app (see *Example* above).
+- `.github/workflows/dart.yml` — CI: format, analyze, test.
 
 ## What changed compared to the original code
 
