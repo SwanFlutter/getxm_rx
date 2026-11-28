@@ -1,0 +1,13 @@
+name: getxm_rx
+description: "Fast, dependency-light state-management core for Dart and Flutter: the Get core, Rx values, reactive collections, streams and workers."
+version: 0.2.0
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
