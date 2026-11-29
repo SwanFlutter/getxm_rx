@@ -9,7 +9,7 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
-  meta: ^1.15.0
+  meta: ^1.19.0
 
 dev_dependencies:
   lints: ^6.0.0
